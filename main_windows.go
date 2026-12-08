@@ -220,6 +220,8 @@ type app struct {
 	sysCheck     time.Time
 
 	weather    *WeatherStore
+	radio      *RadioStore
+	radioPlay  radioPlayer
 	links      []Link
 	linksMod   time.Time
 	linksCheck time.Time
@@ -382,6 +384,9 @@ func main() {
 	}
 	a.weather.OnReady = wake
 	a.weather.Start()
+	a.radio = NewRadioStore()
+	a.radio.OnReady = wake
+	a.radio.Start()
 	a.ai.OnState = wake
 	a.ai.OnReady = func(name string, h uintptr) {
 		a.aiReady <- [2]any{name, h}
@@ -575,6 +580,8 @@ func (a *app) view() View {
 		v.Cover = a.coverImg
 	}
 	v.Weather = a.weather.Current()
+	v.Radio = a.radio.Current()
+	v.Radio.Playing = a.radioPlay.On()
 	v.Links = a.links
 	v.Volume = a.volume
 	v.AI = a.ai.State()
@@ -1037,6 +1044,9 @@ func wndProc(hwnd, umsg, wparam, lparam uintptr) uintptr {
 			pUnregisterHotKey.Call(hwnd, uintptr(act.ID))
 		}
 		pRemoveClipboardFormatListener.Call(hwnd)
+		if theApp != nil {
+			theApp.radioPlay.Stop()
+		}
 		pPostQuitMessage.Call(0)
 		return 0
 	}

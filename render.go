@@ -56,6 +56,7 @@ type View struct {
 	LyricsOff  bool        // don't show lyric lines in the small island
 	Cover      image.Image // album art, already rounded and sized 52*S
 	Weather    Weather
+	Radio      RadioInfo
 	Links      []Link
 	Volume     *VolumeOSD
 	AI         AIState

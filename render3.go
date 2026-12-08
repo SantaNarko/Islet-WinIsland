@@ -74,6 +74,10 @@ func (f *frame) tabMusic() {
 	v := f.v
 	px, py, pw := f.px, f.py, f.pw
 	m := v.Media
+	if v.Radio.Playing || ((m == nil || m.Title == "") && v.Radio.Has) {
+		f.tabRadio()
+		return
+	}
 	if m == nil || m.Title == "" {
 		f.text(L("Šiuo metu niekas negroja"), fSemibold, 14, px+pw/2, py+100, 0.5, cText)
 		f.text(L("Paleisk muziką Spotify, YouTube ar kitur – čia atsiras daina ir jos žodžiai"),

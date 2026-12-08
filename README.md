@@ -43,6 +43,13 @@ Islet is a single small `.exe` with nothing to install. It is written in Go and 
 - Full-screen karaoke page, sleep timer, favourite songs.
 - Scroll the mouse wheel over the pill to change the volume. Hold Ctrl and scroll to change screen brightness.
 
+**10 FM radio**
+- When nothing else is playing, the Music tab shows **10 FM**, an internet radio station: the song on air, time left, the next song and when the next news bulletin starts.
+- Press ▶ to listen to 10 FM right inside Islet, or open the station's web player.
+- To follow a different station running the same software, put its address (for example `http://192.168.1.10:8800`) in `radijas.txt` next to Islet's settings file.
+
+![10 FM in the Music tab](docs/screenshots/10fm.png)
+
 **Tabs**
 
 | Tab | What it does |

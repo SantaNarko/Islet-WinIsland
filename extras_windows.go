@@ -277,8 +277,13 @@ func (a *app) clickExtra(name string) bool {
 	kind, arg, _ := strings.Cut(name, ":")
 	n, _ := strconv.Atoi(arg)
 	switch kind {
+	case "radio":
+		a.clickRadio(arg)
 	case "tab":
 		a.tab = n
+		if n == tabMusic && a.radio != nil {
+			a.radio.Refresh()
+		}
 		if n == tabNote {
 			a.reloadNote()
 		}
