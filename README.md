@@ -65,6 +65,10 @@ Islet is a single small `.exe` with nothing to install. It is written in Go and 
 | Links | Your quick links, plus tools: area screenshot (with text recognition), full screenshot, colour picker, a mini game |
 | System | Battery, CPU, memory, internet speed, brightness, mic/camera in use, Bluetooth device battery, unread Discord/Messenger messages |
 
+**New in 1.3**
+
+- **Updates by itself** — Islet checks GitHub once a day and shows a Windows notification when a new version is out. Right-click → *Update Islet…* (or *Check for updates…*) downloads it, swaps it in and restarts Islet.
+
 **New in 1.2**
 - **Countdowns**: type `iki 2026-12-24 Kūčios` (or `countdown 12-31 New Year`) in the command bar; Plans shows how many days are left.
 - **VPN status** in the System tab: shows when [Veil](https://github.com/SantaNarko/veil) (or another VPN) is connected.

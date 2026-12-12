@@ -437,6 +437,7 @@ func main() {
 		time.Sleep(4 * time.Second)
 		a.media.Brightness(-1)
 	}()
+	go a.updateLoop()
 	go func() {
 		for {
 			u := ScanUsage(claudeProjectDirs(), time.Now())
@@ -1129,6 +1130,11 @@ func (a *app) menu() {
 	add(10, withKey(L("Ekrano nuotrauka"), a.keys["shot"]), false)
 	add(5, L("Atidaryti užrašą"), false)
 	pAppendMenuW.Call(h, mfSeparator, 0, 0)
+	if u := knownIsletUpdate(); u.Newer {
+		add(15, L("Atnaujinti Islet (")+u.Latest+")…", false)
+	} else {
+		add(15, L("Ieškoti atnaujinimų…"), false)
+	}
 	add(9, L("Uždaryti"), false)
 
 	var pt point
@@ -1176,6 +1182,8 @@ func (a *app) menu() {
 		a.cfg.Save()
 	case 9:
 		pDestroyWindow.Call(a.hwnd)
+	case 15:
+		go a.checkUpdatesNow()
 	}
 	a.dirty.Store(true)
 }

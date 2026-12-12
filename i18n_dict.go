@@ -212,6 +212,16 @@ var dictEntries = map[string][2]string{
 	"Versti":                                                                      {"Translate", "Перевести"},
 	"Ne":                                                                          {"No", "Нет"},
 	"Kopijuoti":                                                                   {"Copy", "Копировать"},
+	"Ieškoti atnaujinimų…":                                                        {"Check for updates…", "Проверить обновления…"},
+	"Atnaujinti Islet (":                                                          {"Update Islet (", "Обновить Islet ("},
+	"Yra nauja Islet versija: ":                                                   {"A new Islet version is available: ", "Доступна новая версия Islet: "},
+	". Atnaujinti: dešiniu pelės klavišu → Atnaujinti Islet.":                     {". To update: right-click → Update Islet.", ". Чтобы обновить: правый клик → Обновить Islet."},
+	"Nepavyko patikrinti atnaujinimų:\n":                                          {"Could not check for updates:\n", "Не удалось проверить обновления:\n"},
+	"Turite naujausią Islet (":                                                    {"You have the newest Islet (", "У вас последняя версия Islet ("},
+	"Dabar turite ":                                                               {"You have ", "Сейчас у вас "},
+	"Atsisiųsti ir įdiegti dabar? Islet pats paleis save iš naujo.":               {"Download and install it now? Islet restarts by itself.", "Скачать и установить сейчас? Islet перезапустится сам."},
+	"Atsisiunčiama nauja versija…":                                                {"Downloading the new version…", "Загрузка новой версии…"},
+	"Atnaujinti nepavyko:\n":                                                      {"The update failed:\n", "Не удалось обновить:\n"},
 	"Uždaryti":                                                                    {"Close", "Закрыть"},
 
 	// screenshots, colour, game, links
