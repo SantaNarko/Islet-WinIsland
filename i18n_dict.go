@@ -8,6 +8,21 @@ func init() {
 
 // Lithuanian -> {English, Russian}
 var dictEntries = map[string][2]string{
+	" · prijungtas":                        {" · connected", " · подключён"},
+	"Baterija pilna":                       {"Battery full", "Батарея заряжена"},
+	"Gali atjungti kroviklį":               {"You can unplug the charger", "Можно отключить зарядку"},
+	"Chronometras":                         {"Stopwatch", "Секундомер"},
+	"Pomodoro":                             {"Pomodoro", "Помодоро"},
+	"Enter – pridėti į planus":             {"Enter – add to Plans", "Enter – добавить в планы"},
+	"Skaičiuoju dienas: %s":                {"Counting down: %s", "Обратный отсчёт: %s"},
+	"Skaičiuoti dienas iki %s: %s":         {"Count down to %s: %s", "Отсчёт до %s: %s"},
+	"Spausk vėliavėlę, kad pažymėtum ratą": {"Press the flag to mark a lap", "Нажми флажок, чтобы отметить круг"},
+	"išjungtas":                            {"off", "выключен"},
+	"už %d d.":                             {"in %d days", "через %d дн."},
+	"šiandien!":                            {"today!", "сегодня!"},
+	"Laikas pertraukėlei":                  {"Time for a break", "Пора сделать перерыв"},
+	"Pertraukėlių priminimai":              {"Break reminders", "Напоминания о перерывах"},
+	"Jau valandą prie kompiuterio – atsistok, pasirąžyk, atsigerk vandens.": {"An hour at the computer – stand up, stretch and drink some water.", "Уже час за компьютером – встань, потянись, выпей воды."},
 	"Žinios":              {"News", "Новости"},
 	"Tiesioginis eteris":  {"Live on air", "Прямой эфир"},
 	"Kalba vedėjas":       {"Host is talking", "Говорит ведущий"},

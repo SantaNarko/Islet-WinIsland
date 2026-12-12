@@ -392,6 +392,13 @@ func EvalCommand(in string, links []Link) []CmdResult {
 		out = append(out, CmdResult{"remind", fmt.Sprintf(L("Priminti po %d min: %s"), mins, text), L("Enter – sukurti priminimą"),
 			fmt.Sprintf("remind:%d:%s", mins, text)})
 	}
+	if m := reCount.FindStringSubmatch(q); m != nil {
+		if d, ok := parseCountdownDate(m[1], time.Now()); ok {
+			name := strings.TrimSpace(m[2])
+			out = append(out, CmdResult{"count", fmt.Sprintf(L("Skaičiuoti dienas iki %s: %s"), d.Format("2006-01-02"), name), L("Enter – pridėti į planus"),
+				"count:" + d.Format("2006-01-02") + ":" + name})
+		}
+	}
 	if m := reTodo.FindStringSubmatch(q); m != nil {
 		out = append(out, CmdResult{"todo", L("Nauja užduotis: ") + m[1], L("Enter – pridėti į sąrašą"), "todo:" + m[1]})
 	}

@@ -300,6 +300,25 @@ func (a *app) clickExtra(name string) bool {
 			a.timer.NextPreset()
 			a.cfg.TimerPreset = a.timer.Preset
 			a.cfg.Save()
+		case "mode":
+			a.swMode = !a.swMode
+		}
+	case "sw":
+		switch arg {
+		case "toggle":
+			a.sw.Toggle(now)
+		case "reset":
+			a.sw.Reset()
+		case "lap":
+			a.sw.Lap(now)
+		}
+	case "count":
+		parts := strings.Split(arg, ":")
+		if len(parts) == 2 && parts[0] == "del" {
+			if i, err := strconv.Atoi(parts[1]); err == nil && i >= 0 && i < len(a.cfg.Countdowns) {
+				a.cfg.Countdowns = append(a.cfg.Countdowns[:i], a.cfg.Countdowns[i+1:]...)
+				a.cfg.Save()
+			}
 		}
 	case "clip":
 		switch arg {
@@ -533,5 +552,6 @@ func (a *app) timerView(now time.Time) TimerView {
 		Phase:    t.Phase,
 		Rounds:   t.Rounds,
 		Progress: t.Progress(now),
+		SW:       a.sw.View(now, a.swMode),
 	}
 }

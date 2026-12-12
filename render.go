@@ -79,6 +79,7 @@ type SysInfo struct {
 	RAM      float64
 	RAMUsed  float64 // GB
 	RAMTotal float64 // GB
+	VPN      string  // name of the VPN adapter that is up, "" = none
 }
 
 func (s SysInfo) LowBattery() bool { return s.Has && s.Battery >= 0 && s.Battery <= 20 && !s.Charging }
@@ -89,6 +90,7 @@ type TimerView struct {
 	Text, Preset    string
 	Phase, Rounds   int
 	Progress        float64
+	SW              StopwatchView
 }
 
 var tabNames = []string{"Pradžia", "Muzika", "Orai", "Laikmatis", "Planai", "Iškarpinė", "Lentyna", "Užrašas", "Nuorodos", "Sistema"}
@@ -1299,6 +1301,17 @@ func (f *frame) bar(label string, cy, frac float64, value string, c color.NRGBA)
 
 func (f *frame) tabTimer() {
 	v := f.v
+	px0, py0, pw0 := f.px, f.py, f.pw
+	modeLbl := L("Chronometras")
+	if v.Timer.SW.Mode {
+		modeLbl = L("Pomodoro")
+	}
+	mw := f.r.measure(fSemibold, 11.5, modeLbl) + 18
+	f.button("timer:mode", modeLbl, px0+pw0-16-mw, py0+150, mw, 22, false)
+	if v.Timer.SW.Mode {
+		f.tabStopwatch()
+		return
+	}
 	t := v.Timer
 	px, py, pw := f.px, f.py, f.pw
 	pc := phaseColor(t.Phase)
@@ -1335,6 +1348,46 @@ func (f *frame) tabTimer() {
 	f.button("timer:preset", t.Preset, px+pw-178, mcy, 62, 30, false)
 	f.text(L("min"), fRegular, 11, px+pw-147, mcy+24, 0.5, cDim)
 	f.focusStats(py + 150)
+}
+
+func (f *frame) tabStopwatch() {
+	v := f.v
+	sw := v.Timer.SW
+	px, py, pw := f.px, f.py, f.pw
+	c := rgb(0x64, 0xd2, 0xff)
+	f.text(sw.Text, fBold, 36, px+20, py+78, 0, cText)
+	st := L("Chronometras")
+	if sw.Running {
+		st += L(" · vyksta")
+	} else if sw.Text != "0:00.0" {
+		st += L(" · pauzė")
+	}
+	f.text(st, fSemibold, 12.5, px+21, py+106, 0, c)
+	mcy := py + 90
+	tx, rx, lx := px+pw-42, px+pw-92, px+pw-142
+	f.iconButton("sw:toggle", tx, mcy, 22, true, func(col color.NRGBA) {
+		if sw.Running {
+			f.rr(tx-5.5, mcy-6.5, 3.6, 13, 1.2, col)
+			f.rr(tx+1.9, mcy-6.5, 3.6, 13, 1.2, col)
+		} else {
+			f.poly(col, tx-4, mcy-7, tx+7, mcy, tx-4, mcy+7)
+		}
+	})
+	f.iconButton("sw:reset", rx, mcy, 17, false, func(col color.NRGBA) {
+		f.arc(rx, mcy, 6, 1.8, -math.Pi*0.35, math.Pi*1.35, col)
+		ax, ay := rx+6*math.Cos(-math.Pi*0.35), mcy+6*math.Sin(-math.Pi*0.35)
+		f.poly(col, ax-1, ay-4.2, ax+3.6, ay+0.6, ax-2.6, ay+2)
+	})
+	f.iconButton("sw:lap", lx, mcy, 17, false, func(col color.NRGBA) {
+		f.rr(lx-1, mcy-7, 2, 14, 1, col)
+		f.poly(col, lx+1, mcy-7, lx+8, mcy-4.5, lx+1, mcy-2)
+	})
+	for i, l := range sw.Laps {
+		f.text(l, fRegular, 12, px+21, py+132+float64(i)*17, 0, cGray)
+	}
+	if len(sw.Laps) == 0 {
+		f.text(L("Spausk vėliavėlę, kad pažymėtum ratą"), fRegular, 11.5, px+21, py+132, 0, cDim)
+	}
 }
 
 func (f *frame) tabClips() {

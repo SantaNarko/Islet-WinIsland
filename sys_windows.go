@@ -4,6 +4,8 @@ package main
 
 import (
 	"fmt"
+	"net"
+	"time"
 	"unsafe"
 )
 
@@ -64,6 +66,10 @@ func (s *sysSampler) sample() SysInfo {
 			info.Battery = int(ps.BatteryLifePercent)
 			info.Charging = ps.ACLineStatus == 1
 		}
+	}
+
+	if ifs, err := net.Interfaces(); err == nil {
+		info.VPN = vpnName(ifs)
 	}
 
 	var ms memoryStatusEx
@@ -165,6 +171,10 @@ func (a *app) powerEvents(prev, cur SysInfo) {
 			a.flashMsg(fmtPct(L("Kroviklis atjungtas · "), cur.Battery), flashGray, 3e9)
 		}
 	}
+	if cur.Charging && prev.Charging && prev.Battery < 100 && cur.Battery >= 100 {
+		a.flashMsg(L("Baterija pilna"), flashGreen, 5e9)
+		a.notify(L("Baterija pilna"), L("Gali atjungti kroviklį"))
+	}
 	if !cur.Charging {
 		for _, lvl := range []int{20, 10, 5} {
 			if prev.Battery > lvl && cur.Battery <= lvl {
@@ -201,4 +211,34 @@ func itoa(n int) string {
 		b = append([]byte{'-'}, b...)
 	}
 	return string(b)
+}
+
+// ---------- break reminders ----------
+
+var pGetLastInputInfo = user32.NewProc("GetLastInputInfo")
+var pGetTickCount = kernel32.NewProc("GetTickCount")
+
+type lastInputInfo struct {
+	Size uint32
+	Time uint32
+}
+
+// idleTime is how long ago the keyboard or mouse was last used.
+func idleTime() time.Duration {
+	li := lastInputInfo{Size: uint32(unsafe.Sizeof(lastInputInfo{}))}
+	if r, _, _ := pGetLastInputInfo.Call(uintptr(unsafe.Pointer(&li))); r == 0 {
+		return 0
+	}
+	now, _, _ := pGetTickCount.Call()
+	return time.Duration(uint32(now)-li.Time) * time.Millisecond
+}
+
+func (a *app) checkBreak(now time.Time) {
+	if a.breaks == nil {
+		a.breaks = newBreakTracker()
+	}
+	if a.breaks.Update(now, idleTime()) && !a.cfg.BreaksOff && !a.dndOn() && !a.hiddenByFS {
+		a.flashMsg(L("Laikas pertraukėlei"), [3]uint8{0x64, 0xd2, 0xff}, 8e9)
+		a.notify(L("Laikas pertraukėlei"), L("Jau valandą prie kompiuterio – atsistok, pasirąžyk, atsigerk vandens."))
+	}
 }

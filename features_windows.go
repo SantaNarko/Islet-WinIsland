@@ -176,6 +176,13 @@ func (a *app) runCmd(action string) {
 		n, _ := strconv.Atoi(ms)
 		a.rem.Add(text, now.Add(time.Duration(n)*time.Minute))
 		a.flashMsg(fmt.Sprintf(L("Priminsiu po %d min"), n), [3]uint8{0xff, 0x9f, 0x0a}, 2*time.Second)
+	case "count":
+		date, name, _ := strings.Cut(arg, ":")
+		if _, ok := parseCountdownDate(date, now); ok && strings.TrimSpace(name) != "" {
+			a.cfg.Countdowns = append(pruneCountdowns(a.cfg.Countdowns, now), Countdown{Name: strings.TrimSpace(name), Date: date})
+			a.cfg.Save()
+			a.flashMsg(fmt.Sprintf(L("Skaičiuoju dienas: %s"), name), [3]uint8{0x30, 0xd1, 0x58}, 2*time.Second)
+		}
 	case "todo":
 		a.todos.Add(arg)
 		a.flashMsg(L("Užduotis pridėta"), [3]uint8{0xbf, 0x5a, 0xf2}, 1500*time.Millisecond)
@@ -630,6 +637,12 @@ func (a *app) planRows(now time.Time) []PlanRow {
 				r PlanRow
 			}{d, PlanRow{Kind: "bday", Text: fmt.Sprintf(L("%s – gimtadienis"), b.Name), Extra: dayLabel(d)}})
 		}
+	}
+	for _, c := range countdownRows(a.cfg.Countdowns, now) {
+		timed = append(timed, struct {
+			t time.Time
+			r PlanRow
+		}{c.t, c.row})
 	}
 	sort.SliceStable(timed, func(i, j int) bool { return timed[i].t.Before(timed[j].t) })
 	var out []PlanRow

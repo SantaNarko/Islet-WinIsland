@@ -24,24 +24,26 @@ type Config struct {
 	Devices     bool              `json:"devices"`
 	NetNotify   bool              `json:"netNotify"`
 
-	Lang         string     `json:"lang"`
-	CoverGlow    bool       `json:"coverGlow"`
-	KaraokeFill  bool       `json:"karaokeFill"`
-	ClipTrans    bool       `json:"clipTrans"`
-	MicCam       bool       `json:"micCam"`
-	Downloads    bool       `json:"downloads"`
-	Messages     bool       `json:"messages"`
-	Moods        bool       `json:"moods"`
-	Fact         bool       `json:"fact"`
-	DND          bool       `json:"dnd"`
-	DNDFocus     bool       `json:"dndFocus"`
-	CalURL       string     `json:"calUrl"`
-	Birthdays    []Birthday `json:"birthdays"`
-	Clocks       []string   `json:"clocks"`
-	LastFactDay  string     `json:"lastFactDay"`
-	LastBdayDay  string     `json:"lastBdayDay"`
-	GameBest     int        `json:"gameBest"`
-	FirstRunDone bool       `json:"firstRunDone"`
+	Lang         string      `json:"lang"`
+	CoverGlow    bool        `json:"coverGlow"`
+	KaraokeFill  bool        `json:"karaokeFill"`
+	ClipTrans    bool        `json:"clipTrans"`
+	MicCam       bool        `json:"micCam"`
+	Downloads    bool        `json:"downloads"`
+	Messages     bool        `json:"messages"`
+	Moods        bool        `json:"moods"`
+	Fact         bool        `json:"fact"`
+	DND          bool        `json:"dnd"`
+	DNDFocus     bool        `json:"dndFocus"`
+	CalURL       string      `json:"calUrl"`
+	Birthdays    []Birthday  `json:"birthdays"`
+	Clocks       []string    `json:"clocks"`
+	LastFactDay  string      `json:"lastFactDay"`
+	LastBdayDay  string      `json:"lastBdayDay"`
+	GameBest     int         `json:"gameBest"`
+	FirstRunDone bool        `json:"firstRunDone"`
+	Countdowns   []Countdown `json:"countdowns"`
+	BreaksOff    bool        `json:"breaksOff"`
 }
 
 // appName is shown in the tray, menus and pages.

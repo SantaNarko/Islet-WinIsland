@@ -65,6 +65,13 @@ Islet is a single small `.exe` with nothing to install. It is written in Go and 
 | Links | Your quick links, plus tools: area screenshot (with text recognition), full screenshot, colour picker, a mini game |
 | System | Battery, CPU, memory, internet speed, brightness, mic/camera in use, Bluetooth device battery, unread Discord/Messenger messages |
 
+**New in 1.2**
+- **Countdowns**: type `iki 2026-12-24 Kūčios` (or `countdown 12-31 New Year`) in the command bar; Plans shows how many days are left.
+- **VPN status** in the System tab: shows when [Veil](https://github.com/SantaNarko/veil) (or another VPN) is connected.
+- **Stopwatch** with laps in the Timer tab (switch between Pomodoro and Stopwatch).
+- **Break reminders**: after an hour at the computer without a pause, Islet reminds you to stand up and drink some water (turn it off in the right-click menu).
+- **Battery full** notice when the laptop reaches 100% on the charger.
+
 **Small things**
 - Tells you when a USB drive, mouse, keyboard or phone is plugged in, when a download finishes, and when the internet drops.
 - Command bar: a calculator, unit and currency conversion, an app launcher, quick reminders and to-dos, translation and web search.

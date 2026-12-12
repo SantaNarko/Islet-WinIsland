@@ -198,6 +198,9 @@ type app struct {
 
 	tab        int
 	timer      *Pomodoro
+	sw         Stopwatch
+	swMode     bool
+	breaks     *breakTracker
 	clips      ClipHistory
 	clipScroll int
 	note       string
@@ -668,6 +671,7 @@ func (a *app) tick() {
 		prev := a.sys
 		a.sys = a.sampler.sample()
 		a.powerEvents(prev, a.sys)
+		a.checkBreak(now)
 	}
 	if now.Sub(a.fsCheck) >= time.Second {
 		a.fsCheck = now
@@ -785,7 +789,9 @@ func (a *app) tick() {
 			interval = 66 * time.Millisecond
 		} else if txt, _ := v.musicLine(); txt != "" || (v.Hover && v.Tab == tabMusic && v.Media != nil) {
 			interval = 66 * time.Millisecond // equalizer + lyrics
-		} else if a.timer.Running || v.Hover {
+		} else if a.sw.Running && v.Hover && v.Tab == tabTimer {
+			interval = 100 * time.Millisecond // stopwatch tenths
+		} else if a.timer.Running || a.sw.Running || v.Hover {
 			interval = 250 * time.Millisecond
 		}
 	}
@@ -1118,6 +1124,7 @@ func (a *app) menu() {
 	pAppendMenuW.Call(h, mfSeparator, 0, 0)
 	add(11, L("Nustatymai…"), false)
 	add(12, L("Netrukdyti"), a.cfg.DND)
+	add(14, L("Pertraukėlių priminimai"), !a.cfg.BreaksOff)
 	add(13, withKey(L("Komandų juosta"), a.keys["cmd"]), false)
 	add(10, withKey(L("Ekrano nuotrauka"), a.keys["shot"]), false)
 	add(5, L("Atidaryti užrašą"), false)
@@ -1156,6 +1163,9 @@ func (a *app) menu() {
 		a.cfg.Save()
 	case 13:
 		a.openCmd("")
+	case 14:
+		a.cfg.BreaksOff = !a.cfg.BreaksOff
+		a.cfg.Save()
 	case 6:
 		a.hiddenByUser = !a.hiddenByUser
 	case 7:

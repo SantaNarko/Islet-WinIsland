@@ -160,7 +160,20 @@ func (f *frame) rowIcon(kind string, cx, cy float64) {
 		f.headphones(cx, cy, withA(rgb(0x0a, 0x84, 0xff), a))
 	case "Žinutės":
 		f.bubble(cx, cy, withA(rgb(0xff, 0x37, 0x5f), a))
+	case "VPN":
+		c := withA(rgb(0x30, 0xd1, 0x58), a)
+		if f.v.Sys.VPN == "" {
+			c = withA(cGray, a)
+		}
+		f.arc(cx, cy-2.5, 3.2, 1.5, math.Pi, 2*math.Pi, c)
+		f.rr(cx-4.5, cy-1.5, 9, 7, 1.8, c)
 	}
+}
+
+// hourglass: a small sand-timer icon (countdowns)
+func (f *frame) hourglass(cx, cy float64, c color.NRGBA) {
+	f.poly(c, cx-4, cy-5.5, cx+4, cy-5.5, cx, cy)
+	f.poly(c, cx, cy, cx+4, cy+5.5, cx-4, cy+5.5)
 }
 
 // scrollbar: a thin bar on the right showing where in a list we are.

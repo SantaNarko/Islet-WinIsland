@@ -49,7 +49,7 @@ type FocusView struct {
 }
 
 type PlanRow struct {
-	Kind  string // "event", "remind", "bday", "todo"
+	Kind  string // "event", "remind", "bday", "todo", "count"
 	ID    int
 	When  string
 	Text  string
@@ -193,6 +193,8 @@ func cmdIconColor(kind string) color.NRGBA {
 		return rgb(0xff, 0x9f, 0x0a)
 	case "todo":
 		return rgb(0xbf, 0x5a, 0xf2)
+	case "count":
+		return rgb(0x30, 0xd1, 0x58)
 	case "link":
 		return rgb(0xff, 0x37, 0x5f)
 	case "trans":
@@ -408,13 +410,16 @@ func (f *frame) tabPlan() {
 		case "bday":
 			f.heart(px+30, cy, 4.5, true, withA(rgb(0xff, 0x37, 0x5f), f.a))
 			tx = px + 42
+		case "count":
+			f.hourglass(px+30, cy, withA(rgb(0x30, 0xd1, 0x58), f.a))
+			tx = px + 42
 		}
 		if r.When != "" {
 			tx += f.text(r.When, fSemibold, 12, tx, cy, 0, cGray) + 8
 		}
 		right := px + pw - 26
-		if r.Kind == "remind" || r.Kind == "todo" {
-			id := fmt.Sprintf("%s:del:%d", map[string]string{"remind": "rem", "todo": "todo"}[r.Kind], r.ID)
+		if r.Kind == "remind" || r.Kind == "todo" || r.Kind == "count" {
+			id := fmt.Sprintf("%s:del:%d", map[string]string{"remind": "rem", "todo": "todo", "count": "count"}[r.Kind], r.ID)
 			c := cDim
 			if v.HoverBtn == id {
 				c = cText
@@ -540,6 +545,15 @@ func (f *frame) systemRows() []sysRow {
 		default:
 			f.circle(px+132, cy, 4, withA(cRest, f.a))
 			f.text("↓ "+fmtSpeed(n.Down)+"    ↑ "+fmtSpeed(n.Up), fSemibold, 12.5, px+142, cy, 0, cText)
+		}
+	}))
+	rows = append(rows, mkRow("VPN", func(cy float64) {
+		if s.VPN != "" {
+			f.circle(px+132, cy, 4, withA(cRest, f.a))
+			f.text(s.VPN+L(" · prijungtas"), fSemibold, 12.5, px+142, cy, 0, cText)
+		} else {
+			f.circle(px+132, cy, 4, withA(cDim, f.a))
+			f.text(L("išjungtas"), fRegular, 12.5, px+142, cy, 0, cGray)
 		}
 	}))
 	if v.X.Bright >= 0 {
