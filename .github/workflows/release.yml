@@ -25,6 +25,6 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Islet ${{ inputs.tag || github.ref_name }}
           body: |
-            - New: 10 FM radio in the Music tab — what's on air, next song, next news, and a ▶ button to listen inside Islet.
+            - What's new is listed in the README (Features → "New in" sections).
             - Download **Islet.exe** and run it. Windows 10/11, 64-bit.
           files: Islet.exe
