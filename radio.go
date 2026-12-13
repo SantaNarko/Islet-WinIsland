@@ -46,6 +46,9 @@ func NewRadioStore() *RadioStore {
 }
 
 func (s *RadioStore) Current() RadioInfo {
+	if s == nil { // the window can draw before the radio part has started
+		return RadioInfo{}
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.cur

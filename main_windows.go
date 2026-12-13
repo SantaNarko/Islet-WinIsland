@@ -349,6 +349,7 @@ func main() {
 	a.ocrDone = make(chan [2]string, 4)
 	a.links, a.linksMod = readLinks()
 	a.lyrics = NewLyricsStore()
+	a.radio = NewRadioStore()
 	theApp = a
 
 	// First run: connect Claude Code (autostart is a menu option).
@@ -387,7 +388,6 @@ func main() {
 	}
 	a.weather.OnReady = wake
 	a.weather.Start()
-	a.radio = NewRadioStore()
 	a.radio.OnReady = wake
 	a.radio.Start()
 	a.ai.OnState = wake
