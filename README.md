@@ -71,7 +71,7 @@ Islet is a single small `.exe` with nothing to install. It is written in Go and 
 
 **New in 1.2**
 - **Countdowns**: type `iki 2026-12-24 Kūčios` (or `countdown 12-31 New Year`) in the command bar; Plans shows how many days are left.
-- **VPN status** in the System tab: shows when [Veil](https://github.com/SantaNarko/veil) (or another VPN) is connected.
+- **VPN status** in the System tab: shows when [Veil](https://github.com/Vakajank-cy/veil) (or another VPN) is connected.
 - **Stopwatch** with laps in the Timer tab (switch between Pomodoro and Stopwatch).
 - **Break reminders**: after an hour at the computer without a pause, Islet reminds you to stand up and drink some water (turn it off in the right-click menu).
 - **Battery full** notice when the laptop reaches 100% on the charger.

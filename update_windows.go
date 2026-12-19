@@ -24,7 +24,7 @@ func (a *app) updateLoop() {
 	time.Sleep(45 * time.Second)
 	told := ""
 	for {
-		info := checkForUpdate("SantaNarko/Islet-WinIsland", isletVersion, isletAsset)
+		info := checkForUpdate("Vakajank-cy/Islet-WinIsland", isletVersion, isletAsset)
 		if info.Error == "" {
 			isletUpdMu.Lock()
 			isletUpd = info
@@ -60,7 +60,7 @@ func (a *app) checkUpdatesNow() {
 	isletUpdMu.Unlock()
 	defer func() { isletUpdMu.Lock(); isletUpdBusy = false; isletUpdMu.Unlock() }()
 
-	info := checkForUpdate("SantaNarko/Islet-WinIsland", isletVersion, isletAsset)
+	info := checkForUpdate("Vakajank-cy/Islet-WinIsland", isletVersion, isletAsset)
 	if info.Error != "" {
 		messageBox(L("Nepavyko patikrinti atnaujinimų:\n")+info.Error, appName)
 		return
